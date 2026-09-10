@@ -352,6 +352,7 @@ GameObject:
   - component: {fileID: 2128284447}
   - component: {fileID: 2128284446}
   - component: {fileID: 2128284451}
+  - component: {fileID: 2128284452}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -479,9 +480,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b59ab2f96fe946048a89cf617ba0cf87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Force
-  Vector: {x: 0, y: 8, z: 0}
+  Vector: {x: 0, y: 15, z: 0}
   Color: {r: 1, g: 0, b: 0, a: 1}
   Name: CBO
+--- !u!114 &2128284452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128284445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b68afab979d1af4f819e3e554965555, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimplyForceEngine
+  _mass: 1
+  _velocity: {x: 0, y: 0, z: 0}
+  _useGravity: 1
+  _dragCoefficient: 0.1
+  _thrustForce: 10
+  _windForce: {x: 5, y: 0, z: 0}
+  _magnetForce: {x: 0, y: 3, z: 0}
+  Nethod: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

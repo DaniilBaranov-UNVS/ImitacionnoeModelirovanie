@@ -28,4 +28,10 @@ public class ForceVisualizer : MonoBehaviour
 #endif
         }
     }
+
+    public void AddForce(Vector3 force, Color color,string name)
+    {
+        Forces.Add(new Force(force, color, name));
+    }
+
 }
