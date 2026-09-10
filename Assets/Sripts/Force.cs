@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Force
+public class Force : MonoBehaviour
 {
     public Vector3 Vector;
     public Color Color;
