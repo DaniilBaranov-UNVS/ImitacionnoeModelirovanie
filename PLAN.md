@@ -4,8 +4,8 @@
 - [x] Перенести курсовые листинги в проект (namespace SimulationCourse)
 - [x] 1. Пушка: скрипты, префабы ядра и мишени, сцена Assets/Practice01_Cannon/Cannon.unity
 - [x] 1. Пушка: Play Mode проверка (превью = полёт < 1 м, новая пара m/r после выстрела, мишени со своими m/r и масштабом 2r)
-- [ ] 2. Дрон: скрипты, рамки Gate/GateCourse, сцена Assets/Practice02_Drone/Drone.unity
-- [ ] 2. Дрон: Play Mode проверка (висение, Space, W, стабилизатор, 5 рамок по порядку без касаний)
+- [x] 2. Дрон: скрипты, рамки Gate/GateCourse, сцена Assets/Practice02_Drone/Drone.unity
+- [x] 2. Дрон: Play Mode проверка (висение, Space, W, стабилизатор, 5 рамок по порядку без касаний)
 - [ ] 3. Самолёт: скрипты, PlaneControls.inputactions (карта Plane), сцена Assets/Practice03_Plane/Plane.unity
 - [ ] 3. Самолёт: Play Mode проверка (разбег, взлёт, полёт без рук, срыв и выход, HUD)
 - [ ] 4. Картинг: скрипты, KartControls.inputactions (карта Kart), сцена Assets/Practice04_Kart/Kart.unity
