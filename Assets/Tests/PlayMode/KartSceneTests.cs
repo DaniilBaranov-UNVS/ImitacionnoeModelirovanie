@@ -6,7 +6,6 @@ using UnityEngine.TestTools;
 
 namespace SimulationCourse.Tests
 {
-    /// <summary>Задание №4: ориентиры работоспособности из условия (эталон 220 кг, параметры практик 9–12).</summary>
     public sealed class KartSceneTests : SceneTestBase
     {
         private const string ScenePath = "Assets/Practice04_Kart/Kart.unity";

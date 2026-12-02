@@ -14,10 +14,6 @@ using UnityEditor.SceneManagement;
 
 namespace SimulationCourse.Tests
 {
-    /// <summary>
-    /// Общая часть проверок: загрузка сцены в Play Mode и виртуальная клавиатура Input System.
-    /// Тестовая сборка не видит Assembly-CSharp, поэтому компоненты курса читаются по имени через reflection.
-    /// </summary>
     public abstract class SceneTestBase
     {
         protected Keyboard Keyboard;
@@ -57,7 +53,6 @@ namespace SimulationCourse.Tests
             yield return new WaitForFixedUpdate();
         }
 
-        // ---------- ввод ----------
 
         protected void Hold(params Key[] keys)
         {
@@ -86,7 +81,6 @@ namespace SimulationCourse.Tests
 
         private void SendKeys()
         {
-            // Событие обработается в начале следующего кадра — как настоящая клавиатура.
             InputSystem.QueueStateEvent(Keyboard, new KeyboardState(_held.ToArray()));
         }
 
@@ -96,7 +90,6 @@ namespace SimulationCourse.Tests
             while (Time.time < end) yield return new WaitForFixedUpdate();
         }
 
-        // ---------- доступ к компонентам курса ----------
 
         protected static GameObject Find(string name)
         {
@@ -140,7 +133,6 @@ namespace SimulationCourse.Tests
         protected static float Tilt(Transform t) => Vector3.Angle(t.up, Vector3.up);
     }
 
-    /// <summary>Записывает касания (используется для проверки «пролёт без касаний»).</summary>
     public sealed class CollisionRecorder : MonoBehaviour
     {
         public readonly List<string> Hits = new List<string>();

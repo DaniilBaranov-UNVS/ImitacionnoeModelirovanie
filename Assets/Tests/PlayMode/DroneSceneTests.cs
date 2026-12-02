@@ -8,7 +8,6 @@ using UnityEngine.TestTools;
 
 namespace SimulationCourse.Tests
 {
-    /// <summary>Задание №2: критерии самопроверки из условия (висение, Space, W, стабилизатор, коридор).</summary>
     public sealed class DroneSceneTests : SceneTestBase
     {
         private const string ScenePath = "Assets/Practice02_Drone/Drone.unity";
@@ -100,7 +99,6 @@ namespace SimulationCourse.Tests
             Time.timeScale = 2f;
             float timeout = Time.time + 90f;
 
-            // Автопилот нажимает те же клавиши, что и человек: Space/Ctrl — высота, W/S — скорость, A/D — бок, Q/E — курс.
             while (!Get<bool>(course, "Finished") && Time.time < timeout)
             {
                 Transform gate = gates[Get<int>(course, "Passed")].transform;

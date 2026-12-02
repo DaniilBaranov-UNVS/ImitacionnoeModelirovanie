@@ -3,22 +3,20 @@ using UnityEngine;
 
 namespace SimulationCourse
 {
-    // Летающие мишени задания №1: случайные масса и радиус, Rigidbody без гравитации,
-    // начальная горизонтальная скорость, коллайдер под радиус (масштаб 2r), время жизни.
     public class TargetSpawner : MonoBehaviour
     {
         [SerializeField] private GameObject _targetPrefab;
 
         [Header("Появление")]
         [SerializeField, Min(1)] private int _maxTargets = 4;
-        [SerializeField, Min(0.1f)] private float _spawnInterval = 2f;     // с
-        [SerializeField] private Vector3 _spawnArea = new Vector3(20f, 4f, 10f); // размеры зоны вокруг спавнера
-        [SerializeField, Min(0f)] private float _lifetime = 15f;           // с
+        [SerializeField, Min(0.1f)] private float _spawnInterval = 2f;
+        [SerializeField] private Vector3 _spawnArea = new Vector3(20f, 4f, 10f);
+        [SerializeField, Min(0f)] private float _lifetime = 15f;
 
         [Header("Параметры мишени")]
-        [SerializeField] private Vector2 _massRange = new Vector2(1f, 5f);    // кг
-        [SerializeField] private Vector2 _radiusRange = new Vector2(0.4f, 1f); // м
-        [SerializeField] private Vector2 _speedRange = new Vector2(2f, 5f);   // м/с
+        [SerializeField] private Vector2 _massRange = new Vector2(1f, 5f);
+        [SerializeField] private Vector2 _radiusRange = new Vector2(0.4f, 1f);
+        [SerializeField] private Vector2 _speedRange = new Vector2(2f, 5f);
 
         private readonly List<GameObject> _targets = new List<GameObject>();
         private float _timer;
@@ -42,12 +40,12 @@ namespace SimulationCourse
             float radius = Random.Range(_radiusRange.x, _radiusRange.y);
             float speed = Random.Range(_speedRange.x, _speedRange.y);
 
-            // Диаметр сферы-примитива равен 1, поэтому масштаб 2r даёт коллайдеру радиус r
+            // у сферы диаметр 1, поэтому масштаб 2r
             target.transform.localScale = Vector3.one * (2f * radius);
 
             Rigidbody rb = target.GetComponent<Rigidbody>();
             rb.mass = mass;
-            rb.useGravity = false; // мишень «летит»
+            rb.useGravity = false;
             float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
             rb.linearVelocity = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * speed;
 

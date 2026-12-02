@@ -7,7 +7,6 @@ using UnityEngine.TestTools;
 
 namespace SimulationCourse.Tests
 {
-    /// <summary>Задание №1: пушка, случайные снаряды, превью = полёт, летающие мишени.</summary>
     public sealed class CannonSceneTests : SceneTestBase
     {
         private const string ScenePath = "Assets/Practice01_Cannon/Cannon.unity";
@@ -45,7 +44,7 @@ namespace SimulationCourse.Tests
         public IEnumerator Cannon_PreviewMatchesFlight_AndParamsReroll()
         {
             yield return LoadScene(ScenePath);
-            // Мишени убираем, чтобы ядро не задело мишень и превью не обрезалось об неё.
+            // без мишеней, чтобы не мешали линии
             Comp(Find("TargetSpawner"), "TargetSpawner").gameObject.SetActive(false);
             yield return null;
 

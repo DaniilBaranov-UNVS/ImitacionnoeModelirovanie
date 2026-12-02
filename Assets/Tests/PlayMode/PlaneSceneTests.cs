@@ -8,7 +8,6 @@ using UnityEngine.TestTools;
 
 namespace SimulationCourse.Tests
 {
-    /// <summary>Задание №3: взлёт с полосы, полёт без рук, срыв и выход, модули и HUD.</summary>
     public sealed class PlaneSceneTests : SceneTestBase
     {
         private const string ScenePath = "Assets/Practice03_Plane/Plane.unity";
@@ -51,7 +50,6 @@ namespace SimulationCourse.Tests
             Assert.AreEqual(4, plane.GetComponentsInChildren<Component>().Count(c => c.GetType().Name == "AeroSurface"), "Четыре AeroSurface");
         }
 
-        /// <summary>Клавиши, удерживающие тангаж в коридоре и крыло горизонтально (как это делает пилот).</summary>
         private void Fly(List<Key> keys, float pitchMin, float pitchMax)
         {
             if (Pitch < pitchMin) keys.Add(Key.S);
@@ -66,7 +64,7 @@ namespace SimulationCourse.Tests
             yield return Load();
             Time.timeScale = 3f;
 
-            // 1. Газ 100 % и разбег; курс держим рулём направления.
+            // газ 100 % и разбег; курс держим рулём направления.
             float maxSideOffset = 0f;
             float timeout = Time.time + 60f;
             float throttleUntil = Time.time + 2.5f;
@@ -90,7 +88,7 @@ namespace SimulationCourse.Tests
             Assert.Greater(Altitude, 3f, "Самолёт не оторвался");
             Assert.Less(maxSideOffset, 15f, "На разбеге самолёт ушёл с полосы");
 
-            // 2. Набор высоты: нос 8–10° над горизонтом.
+            // набор высоты: нос 8–10° над горизонтом.
             timeout = Time.time + 90f;
             while (Time.time < timeout && Altitude < 120f)
             {
@@ -103,7 +101,7 @@ namespace SimulationCourse.Tests
             Debug.Log($"[Check] Climb: alt={Altitude:0} m, speed={Speed:0.0} m/s");
             Assert.Greater(Altitude, 120f, "Самолёт не набрал высоту");
 
-            // 3. Отпустили органы управления — не кувыркается и не уходит в крен.
+            // отпустили органы управления — не кувыркается и не уходит в крен.
             ReleaseAll();
             float maxRoll = 0f, maxPitch = 0f, minAlt = Altitude;
             float end = Time.time + 15f;
@@ -121,7 +119,7 @@ namespace SimulationCourse.Tests
             Assert.Less(maxPitch, 45f);
             Assert.That(gForce, Is.InRange(0.7f, 1.3f), "Перегрузка близка к 1 g в ровном полёте");
 
-            // 4. Срыв: газ ~25 %, штурвал на себя до упора.
+            // срыв: газ ~25 %, штурвал на себя до упора.
             Hold(Key.LeftCtrl);
             yield return Seconds(1.5f);
             ReleaseAll();
@@ -154,7 +152,7 @@ namespace SimulationCourse.Tests
             Assert.IsTrue(stalled, "Срыв при большом угле атаки не наступил");
             Assert.Less(sink, 0f, "В срыве самолёт должен проваливаться");
 
-            // 5. Выход: штурвал от себя + газ.
+            // выход: штурвал от себя + газ.
             timeout = Time.time + 20f;
             float recoveredAt = -1f;
             while (Time.time < timeout)

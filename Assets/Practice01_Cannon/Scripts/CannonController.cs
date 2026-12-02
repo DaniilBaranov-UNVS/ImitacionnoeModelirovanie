@@ -3,8 +3,6 @@ using UnityEngine.InputSystem;
 
 namespace SimulationCourse
 {
-    // Основа — итоговая SimpleCannon (занятие 2, «Этап 6»). Добавлено по условию задания №1:
-    // движение W/A/S/D и поворот Q/E, случайные масса и радиус следующего снаряда.
     public class CannonController : MonoBehaviour
     {
         [SerializeField] private Transform _muzzle;
@@ -13,16 +11,16 @@ namespace SimulationCourse
 
         [Header("Выстрел")]
         [SerializeField, Min(0f)] private float _muzzleSpeed = 35f;
-        [SerializeField] private Vector2 _massRange = new Vector2(2f, 6f);     // кг
-        [SerializeField] private Vector2 _radiusRange = new Vector2(0.1f, 0.2f); // м
+        [SerializeField] private Vector2 _massRange = new Vector2(2f, 6f);
+        [SerializeField] private Vector2 _radiusRange = new Vector2(0.1f, 0.2f);
 
-        [Header("Следующий снаряд (только чтение)")]
+        [Header("Следующий снаряд")]
         [SerializeField] private float _mass;
         [SerializeField] private float _radius;
 
         [Header("Движение")]
-        [SerializeField, Min(0f)] private float _moveSpeed = 5f;  // м/с
-        [SerializeField, Min(0f)] private float _turnSpeed = 60f; // град/с
+        [SerializeField, Min(0f)] private float _moveSpeed = 5f;
+        [SerializeField, Min(0f)] private float _turnSpeed = 60f;
 
         private void Start()
         {
@@ -55,7 +53,7 @@ namespace SimulationCourse
             transform.Rotate(0f, yaw * _turnSpeed * Time.deltaTime, 0f);
         }
 
-        // Масса и радиус выбираются один раз и лежат в полях до выстрела: их получают и линия, и ядро
+        // одна и та же пара для линии и для ядра
         private void RollNextProjectile()
         {
             _mass = Random.Range(_massRange.x, _massRange.y);
