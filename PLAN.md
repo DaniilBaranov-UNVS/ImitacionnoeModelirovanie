@@ -6,9 +6,9 @@
 - [x] 1. Пушка: Play Mode проверка (превью = полёт < 1 м, новая пара m/r после выстрела, мишени со своими m/r и масштабом 2r)
 - [x] 2. Дрон: скрипты, рамки Gate/GateCourse, сцена Assets/Practice02_Drone/Drone.unity
 - [x] 2. Дрон: Play Mode проверка (висение, Space, W, стабилизатор, 5 рамок по порядку без касаний)
-- [ ] 3. Самолёт: скрипты, PlaneControls.inputactions (карта Plane), сцена Assets/Practice03_Plane/Plane.unity
-- [ ] 3. Самолёт: Play Mode проверка (разбег, взлёт, полёт без рук, срыв и выход, HUD)
-- [ ] 4. Картинг: скрипты, KartControls.inputactions (карта Kart), сцена Assets/Practice04_Kart/Kart.unity
-- [ ] 4. Картинг: Play Mode проверка (разгон по кривой момента, поворот, тормоз, ручник, телеметрия)
+- [x] 3. Самолёт: скрипты, PlaneControls.inputactions (карта Plane), сцена Assets/Practice03_Plane/Plane.unity
+- [x] 3. Самолёт: Play Mode проверка (разбег, взлёт, полёт без рук, срыв и выход, HUD)
+- [x] 4. Картинг: скрипты, KartControls.inputactions (карта Kart), сцена Assets/Practice04_Kart/Kart.unity
+- [x] 4. Картинг: Play Mode проверка (разгон по кривой момента, поворот, тормоз, ручник, телеметрия)
 - [ ] README: какую сцену открыть, управление, что показать
 - [ ] Console без ошибок при импорте/компиляции и в Play Mode каждой сцены
