@@ -8,20 +8,30 @@ using UnityEngine.TestTools;
 
 namespace SimulationCourse.Tests
 {
+    [TestFixture("Drone")]
+    [TestFixture("DroneMotors")]
     public sealed class DroneSceneTests : SceneTestBase
     {
-        private const string ScenePath = "Assets/Practice02_Drone/Drone.unity";
-
+        private readonly string _scene;
         private Rigidbody _drone;
+
+        public DroneSceneTests(string scene) => _scene = scene;
 
         private IEnumerator Load()
         {
-            yield return LoadScene(ScenePath);
+            yield return LoadScene($"Assets/Practice02_Drone/{_scene}.unity");
             GameObject drone = Find("Drone");
             _drone = drone.GetComponent<Rigidbody>();
-            Comp(drone, "DroneLift");
-            Comp(drone, "DroneManualAttitude");
-            Comp(drone, "DroneAutoLevel");
+            string[] parts = _scene == "DroneMotors"
+                ? new[] { "DroneMixer", "DroneThrottle", "DroneMotorAttitude", "DroneAutoLevel" }
+                : new[] { "DroneLift", "DroneManualAttitude", "DroneAutoLevel" };
+            foreach (string part in parts) Comp(drone, part);
+            if (_scene == "DroneMotors")
+            {
+                Assert.AreEqual(4, drone.GetComponentsInChildren<Component>().Count(c => c.GetType().Name == "DroneMotor"), "Четыре мотора");
+                Assert.IsFalse(drone.GetComponents<Component>().Any(c => c.GetType().Name == "DroneLift"), "Без DroneLift");
+            }
+
             Assert.AreEqual(1, drone.GetComponentsInChildren<Rigidbody>().Length, "Дрон на одном Rigidbody");
         }
 
@@ -39,7 +49,7 @@ namespace SimulationCourse.Tests
             }
 
             float dy = Mathf.Abs(_drone.position.y - y0);
-            Debug.Log($"[Check] Hover 4 s: dy={dy:0.000} m, max tilt={maxTilt:0.00}°");
+            Debug.Log($"[Check] {_scene}: Hover 4 s: dy={dy:0.000} m, max tilt={maxTilt:0.00}°");
             Assert.Less(dy, 0.3f);
             Assert.Less(maxTilt, 3f);
         }
@@ -53,7 +63,7 @@ namespace SimulationCourse.Tests
             yield return Seconds(1f);
             ReleaseAll();
             float dy = _drone.position.y - y0;
-            Debug.Log($"[Check] Space 1 s: climb={dy:0.00} m");
+            Debug.Log($"[Check] {_scene}: Space 1 s: climb={dy:0.00} m");
             Assert.Greater(dy, 1f);
         }
 
@@ -67,7 +77,7 @@ namespace SimulationCourse.Tests
             ReleaseAll();
             yield return Seconds(1.5f);
             float dz = _drone.position.z - z0;
-            Debug.Log($"[Check] W: forward={dz:0.00} m");
+            Debug.Log($"[Check] {_scene}: W: forward={dz:0.00} m");
             Assert.Greater(dz, 0.5f);
         }
 
@@ -81,7 +91,7 @@ namespace SimulationCourse.Tests
             float tiltAfterA = Tilt(_drone.transform);
             yield return Seconds(4f);
             float tiltLater = Tilt(_drone.transform);
-            Debug.Log($"[Check] Stabilizer: tilt after A={tiltAfterA:0.0}°, after 4 s={tiltLater:0.00}°");
+            Debug.Log($"[Check] {_scene}: Stabilizer: tilt after A={tiltAfterA:0.0}°, after 4 s={tiltLater:0.00}°");
             Assert.Greater(tiltAfterA, 5f);
             Assert.Less(tiltLater, 3f);
         }
@@ -130,7 +140,7 @@ namespace SimulationCourse.Tests
             ReleaseAll();
             int passed = Get<int>(course, "Passed");
             float elapsed = Get<float>(course, "Elapsed");
-            Debug.Log($"[Check] Corridor: passed {passed}/{gates.Length}, time {elapsed:0.0} s, touches: {string.Join(", ", recorder.Hits)}");
+            Debug.Log($"[Check] {_scene}: Corridor: passed {passed}/{gates.Length}, time {elapsed:0.0} s, touches: {string.Join(", ", recorder.Hits)}");
             Assert.AreEqual(gates.Length, passed, "Пройдены все рамки по порядку");
             Assert.IsFalse(recorder.Hits.Any(h => h == "Left" || h == "Right" || h == "Top" || h == "Bottom"), "Касание перекладины");
         }

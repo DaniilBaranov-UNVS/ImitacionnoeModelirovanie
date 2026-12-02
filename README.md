@@ -4,7 +4,7 @@ Unity 6000.2.9f1, URP, Input System.
 
 Сцены:
 - Пушка и мишени — Assets/Practice01_Cannon/Cannon.unity
-- Дрон сквозь рамки — Assets/Practice02_Drone/Drone.unity
+- Дрон сквозь рамки — Assets/Practice02_Drone/Drone.unity (вариант на моторах — DroneMotors.unity)
 - Самолёт — Assets/Practice03_Plane/Plane.unity
 - Картинг — Assets/Practice04_Kart/Kart.unity
 
@@ -19,6 +19,8 @@ WASD — движение, Q/E — поворот, Space — выстрел.
 Space/Ctrl — вверх/вниз, W/S — тангаж, A/D — крен, Q/E — рыскание.
 
 Показать: дрон висит без ввода; Space поднимает, W ведёт вперёд, после наклона выравнивается сам (DroneAutoLevel, можно выключить в инспекторе для сравнения); пролёт пяти рамок по порядку — следующая рамка жёлтая, пройденные зелёные.
+
+DroneMotors.unity — тот же дрон на четырёх моторах с микшером (занятие 5): тяга каждого мотора на экране, F — отказ мотора.
 
 ## Самолёт
 
