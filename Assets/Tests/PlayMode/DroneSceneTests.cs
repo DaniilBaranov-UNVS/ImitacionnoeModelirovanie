@@ -97,6 +97,34 @@ namespace SimulationCourse.Tests
         }
 
         [UnityTest]
+        public IEnumerator Corridor_DoesNotCountTouchedGate()
+        {
+            yield return Load();
+            Component course = Comp(Find("GateCourse"), "GateCourse");
+            Transform gate = Get<object[]>(course, "_gates").Cast<Component>().First().transform;
+            var recorder = _drone.gameObject.AddComponent<CollisionRecorder>();
+            _drone.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
+            _drone.position = gate.position + gate.right * 2.45f - gate.forward * 1.5f;
+            yield return new WaitForFixedUpdate();
+
+            for (int i = 0; i < 50 && !recorder.Hits.Contains("Right"); i++)
+            {
+                _drone.linearVelocity = gate.forward * 4f;
+                yield return new WaitForFixedUpdate();
+            }
+            Assert.Contains("Right", recorder.Hits, "Сценарий должен физически задеть правую стойку");
+
+            for (int i = 0; i < 80 && _drone.position.z < gate.position.z + 1.5f; i++)
+            {
+                float steer = Mathf.Abs(_drone.position.x - gate.position.x) > 0.1f ? -4f : 0f;
+                _drone.linearVelocity = gate.forward * 3f + gate.right * steer;
+                yield return new WaitForFixedUpdate();
+            }
+            Assert.Greater(_drone.position.z, gate.position.z + 0.8f);
+            Assert.AreEqual(0, Get<int>(course, "Passed"), "Рамка с касанием не засчитывается");
+        }
+
+        [UnityTest]
         public IEnumerator Corridor_AllGatesInOrder_WithoutTouching()
         {
             yield return Load();

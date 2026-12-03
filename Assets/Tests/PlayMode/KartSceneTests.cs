@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -40,6 +41,38 @@ namespace SimulationCourse.Tests
             }
 
             return Mathf.Max(Mathf.Abs(Lat(2)), Mathf.Abs(Lat(3)));
+        }
+
+        [UnityTest]
+        public IEnumerator Lap_UsesOrderedCheckpoints()
+        {
+            yield return Load();
+            Component hud = Comp(_kart.gameObject, "KartTelemetry");
+            AssertReferencesAssigned(hud, "_course");
+            Component course = Get<Component>(hud, "_course");
+            var gates = Get<object[]>(course, "_gates").Cast<Component>().ToArray();
+            Assert.GreaterOrEqual(gates.Length, 4);
+
+            yield return Cross(gates[^1].transform);
+            Assert.AreEqual(0, Get<int>(course, "Passed"), "Финиш в начале круга не считается");
+            for (int i = 0; i < gates.Length; i++)
+            {
+                yield return Cross(gates[i].transform);
+                Assert.AreEqual(i + 1, Get<int>(course, "Passed"));
+            }
+            Assert.IsTrue(Get<bool>(course, "Finished"));
+            Assert.Greater(Get<float>(course, "Elapsed"), 0f);
+        }
+
+        private IEnumerator Cross(Transform gate)
+        {
+            _kart.rotation = gate.rotation;
+            _kart.position = new Vector3(gate.position.x, 0.05f, gate.position.z) - gate.forward * 4f;
+            for (int i = 0; i < 30; i++)
+            {
+                _kart.linearVelocity = gate.forward * 10f;
+                yield return new WaitForFixedUpdate();
+            }
         }
 
         [UnityTest]

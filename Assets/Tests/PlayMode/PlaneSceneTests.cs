@@ -59,6 +59,55 @@ namespace SimulationCourse.Tests
         }
 
         [UnityTest]
+        public IEnumerator FlightExtras_CameraAirbrakeSoundAndRings()
+        {
+            yield return Load();
+            Component hud = Comp(_plane.gameObject, "PlaneHud");
+            AssertReferencesAssigned(hud, "_course", "_cockpitCamera", "_chaseCamera");
+            var cockpit = Get<Camera>(hud, "_cockpitCamera");
+            var chase = Get<Camera>(hud, "_chaseCamera");
+
+            Hold(Key.C, Key.B, Key.LeftShift);
+            yield return Seconds(1f);
+            ReleaseAll();
+            Assert.IsTrue(cockpit.enabled);
+            Assert.IsFalse(chase.enabled);
+            Assert.Greater(Get<float>(_leftWing, "ExtraDrag"), 0f);
+            AudioSource sound = Get<AudioSource>(_engine, "_sound");
+            Assert.IsNotNull(sound.clip);
+            Assert.IsTrue(sound.loop);
+            Assert.Greater(sound.pitch, 0.7f);
+            Assert.Greater(sound.volume, 0.08f);
+
+            yield return null;
+            Hold(Key.C, Key.B);
+            yield return Seconds(0.1f);
+            ReleaseAll();
+            Assert.IsFalse(cockpit.enabled);
+            Assert.IsTrue(chase.enabled);
+            Assert.AreEqual(0f, Get<float>(_leftWing, "ExtraDrag"));
+
+            Component course = Get<Component>(hud, "_course");
+            var gates = Get<object[]>(course, "_gates").Cast<Component>().ToArray();
+            Assert.GreaterOrEqual(gates.Length, 3);
+            _plane.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
+            for (int i = 0; i < gates.Length; i++)
+            {
+                Transform gate = gates[i].transform;
+                _plane.rotation = gate.rotation;
+                _plane.position = gate.position - gate.forward * 10f;
+                for (int step = 0; step < 32; step++)
+                {
+                    _plane.linearVelocity = gate.forward * 32f;
+                    yield return new WaitForFixedUpdate();
+                }
+                Assert.AreEqual(i + 1, Get<int>(course, "Passed"));
+            }
+            Assert.IsTrue(Get<bool>(course, "Finished"));
+            Assert.Greater(Get<float>(course, "Elapsed"), 0f);
+        }
+
+        [UnityTest]
         public IEnumerator TakeOff_Climb_HandsOff_Stall_Recover()
         {
             yield return Load();

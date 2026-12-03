@@ -23,6 +23,9 @@ namespace SimulationCourse
                 $"Рамки: {Passed}/{Total}   Время: {Elapsed:0.0} с   L — стабилизация: {(_stabilizer.enabled ? "вкл" : "выкл")}");
         }
 
+        internal Rigidbody Vehicle => _vehicle;
+        internal bool RequiresCleanPass => _stabilizer != null;
+
         public int Passed { get; private set; }
         public int Total => _gates.Length;
         public bool Finished => Passed >= _gates.Length;
@@ -31,6 +34,7 @@ namespace SimulationCourse
         private void Awake()
         {
             for (int i = 0; i < _gates.Length; i++) _gates[i].Bind(this, i);
+            if (RequiresCleanPass) _vehicle.gameObject.AddComponent<GateContact>();
             RefreshColors();
         }
 

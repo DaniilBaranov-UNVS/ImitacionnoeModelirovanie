@@ -209,7 +209,29 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "",
+                    "name": "Gamepad Triggers",
+                    "id": "4598236e-72c7-456d-b46f-e34b47ccac0f",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Throttle",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "fdb7dad7-b50e-453d-a3f1-bc455c82a878",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Throttle",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
                     "id": "6b0c6c1e-6f5e-4c4b-9b3a-2a1f6e1d0b34",
                     "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
@@ -217,7 +239,7 @@
                     "groups": "",
                     "action": "Throttle",
                     "isComposite": false,
-                    "isPartOfComposite": false
+                    "isPartOfComposite": true
                 }
             ]
         }
