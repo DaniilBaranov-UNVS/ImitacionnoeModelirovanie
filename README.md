@@ -8,6 +8,8 @@ Unity 6000.2.9f1, URP, Input System.
 - Самолёт — Assets/Practice03_Plane/Plane.unity
 - Картинг — Assets/Practice04_Kart/Kart.unity
 
+Декор в сценах собран под объектом `Location Details`. Меши разметки и площадок лежат в папках `Location` каждой практической, общие материалы — в `Assets/LocationMaterials`. Оформление не содержит коллайдеров.
+
 ## Пушка
 
 WASD — движение, Q/E — поворот, Space — выстрел.
