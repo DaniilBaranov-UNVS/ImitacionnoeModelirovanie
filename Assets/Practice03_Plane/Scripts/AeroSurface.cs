@@ -26,6 +26,10 @@ namespace SimulationCourse
         [SerializeField] private float _controlAuthority;
 
         private float _deflection;
+        private PlaneController _plane;
+        public float ExtraDrag { get; set; }
+
+        private void Awake() => _plane = _body.GetComponent<PlaneController>();
 
         public float Deflection
         {
@@ -39,6 +43,7 @@ namespace SimulationCourse
         {
             Vector3 position = transform.position;
             Vector3 velocity = _body.GetPointVelocity(position);
+            if (_plane != null) velocity -= _plane.Wind;
             float speed = velocity.magnitude;
             if (speed < 0.5f) return;
 
@@ -50,7 +55,7 @@ namespace SimulationCourse
             float aoa = AeroMath.AngleOfAttack(transform.InverseTransformDirection(velocity));
             float alpha = aoa + _deflection * _controlAuthority * Mathf.Deg2Rad - _zeroLiftAoa * Mathf.Deg2Rad;
             float cl = AeroMath.LiftCoefficient(alpha, _liftSlope, _stallAoa * Mathf.Deg2Rad, out float stallDepth);
-            float cd = AeroMath.DragCoefficient(_cd0, _inducedFactor, cl, alpha, stallDepth);
+            float cd = AeroMath.DragCoefficient(_cd0 + ExtraDrag, _inducedFactor, cl, alpha, stallDepth);
             StallDepth = stallDepth;
 
             float qS = AeroMath.DynamicPressure(speed) * _area;

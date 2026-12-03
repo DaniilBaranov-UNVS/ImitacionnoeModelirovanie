@@ -79,9 +79,46 @@ namespace SimulationCourse
         public bool HandbrakeActive => _handbrake;
         public KartEngine Engine => _engine;
 
+        [SerializeField] private KartConfig _config;
+
+        public void DrawSettings()
+        {
+            GUILayout.BeginArea(new Rect(Screen.width - 320, 16, 300, 322), GUI.skin.box);
+            GUILayout.Label("Настройки картинга · F2");
+            _frictionCoefficient = Slider("Сцепление", _frictionCoefficient, 0.2f, 2f);
+            _frontLateralStiffness = Slider("Жёсткость передних шин", _frontLateralStiffness, 100f, 1200f);
+            _rearLateralStiffness = Slider("Жёсткость задних шин", _rearLateralStiffness, 100f, 1200f);
+            _maxSteerAngle = Slider("Угол руля", _maxSteerAngle, 5f, 60f);
+            _engine.SetMaxRpm(Slider("Макс. об/мин", _engine.MaxRpm, 2000f, 12000f));
+            _engine.FlywheelInertia = Slider("Инерция маховика", _engine.FlywheelInertia, 0.05f, 1f);
+            _gearRatio = Slider("Передаточное число", _gearRatio, 4f, 20f);
+            _wheelRadius = Slider("Радиус колеса", _wheelRadius, 0.15f, 0.6f);
+            GUILayout.EndArea();
+        }
+
+        private static float Slider(string label, float value, float min, float max)
+        {
+            GUILayout.Label($"{label}: {value:0.##}");
+            return GUILayout.HorizontalSlider(value, min, max);
+        }
+
+        private void ApplyConfig()
+        {
+            _rb.mass = _config.Mass;
+            _frictionCoefficient = _config.Friction;
+            _frontLateralStiffness = _config.FrontStiffness;
+            _rearLateralStiffness = _config.RearStiffness;
+            _rollingResistance = _config.RollingResistance;
+            _maxSteerAngle = _config.MaxSteerAngle;
+            _gearRatio = _config.GearRatio;
+            _wheelRadius = _config.WheelRadius;
+            _engine.ApplyConfig(_config);
+        }
+
         private void Awake()
         {
             _rb = GetComponent<Rigidbody>();
+            if (_config != null) ApplyConfig();
             _rb.centerOfMass = _centerOfMass;
             _frontLeftInitialLocalRot = _frontLeftWheel.localRotation;
             _frontRightInitialLocalRot = _frontRightWheel.localRotation;

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace SimulationCourse
 {
@@ -8,8 +9,16 @@ namespace SimulationCourse
         [SerializeField] private KartController _kart;
         [SerializeField] private GateCourse _course;
 
+        private bool _showSettings;
+
+        private void Update()
+        {
+            if (Keyboard.current?.f2Key.wasPressedThisFrame == true) _showSettings = !_showSettings;
+        }
+
         private void OnGUI()
         {
+            if (_showSettings) _kart.DrawSettings();
             WheelState[] w = _kart.Wheels;
             float rearFx = w[KartController.RearLeft].Fx + w[KartController.RearRight].Fx;
             float frontFy = w[KartController.FrontLeft].Fy + w[KartController.FrontRight].Fy;

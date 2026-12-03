@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace SimulationCourse
 {
@@ -12,7 +13,15 @@ namespace SimulationCourse
         [SerializeField] private Rigidbody _vehicle;
         [SerializeField] private Gate[] _gates;
 
+        [SerializeField] private Behaviour _stabilizer;
         private bool _running;
+
+        private void OnGUI()
+        {
+            if (_stabilizer == null) return;
+            GUI.Box(new Rect(16, Screen.height - 44, 440, 30),
+                $"Рамки: {Passed}/{Total}   Время: {Elapsed:0.0} с   L — стабилизация: {(_stabilizer.enabled ? "вкл" : "выкл")}");
+        }
 
         public int Passed { get; private set; }
         public int Total => _gates.Length;
@@ -27,6 +36,8 @@ namespace SimulationCourse
 
         private void Update()
         {
+            if (_stabilizer != null && Keyboard.current?.lKey.wasPressedThisFrame == true)
+                _stabilizer.enabled = !_stabilizer.enabled;
             if (_running && !Finished) Elapsed += Time.deltaTime;
         }
 

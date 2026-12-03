@@ -16,6 +16,13 @@ namespace SimulationCourse
         private Rigidbody _rb;
         private float _area;
 
+        public System.Func<GameObject, bool> TryHit { private get; set; }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (TryHit?.Invoke(collision.gameObject) == true) TryHit = null;
+        }
+
         public float Mass => _mass;
         public float Radius => _radius;
 

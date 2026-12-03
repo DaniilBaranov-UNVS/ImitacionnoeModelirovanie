@@ -307,6 +307,7 @@ MonoBehaviour:
   _rollingResistance: 2
   _brakeForce: 500
   _handbrakeRollingResistance: 40
+  _config: {fileID: 11400000, guid: e5d0eabbc32ed374f8d60ef664b73e3e, type: 2}
 --- !u!114 &581268407
 MonoBehaviour:
   m_ObjectHideFlags: 0

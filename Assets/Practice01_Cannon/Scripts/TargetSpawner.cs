@@ -19,11 +19,28 @@ namespace SimulationCourse
         [SerializeField] private Vector2 _speedRange = new Vector2(2f, 5f);
 
         private readonly List<GameObject> _targets = new List<GameObject>();
+        private readonly HashSet<GameObject> _hitTargets = new HashSet<GameObject>();
         private float _timer;
+
+        public bool TryMarkHit(GameObject target)
+        {
+            if (!_targets.Contains(target) || !_hitTargets.Add(target)) return false;
+            Renderer renderer = target.GetComponentInChildren<Renderer>();
+            if (renderer != null)
+            {
+                var properties = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(properties);
+                properties.SetColor("_BaseColor", Color.green);
+                properties.SetColor("_Color", Color.green);
+                renderer.SetPropertyBlock(properties);
+            }
+            return true;
+        }
 
         private void Update()
         {
             _targets.RemoveAll(t => t == null);
+            _hitTargets.RemoveWhere(t => t == null);
 
             _timer += Time.deltaTime;
             if (_timer < _spawnInterval || _targets.Count >= _maxTargets) return;

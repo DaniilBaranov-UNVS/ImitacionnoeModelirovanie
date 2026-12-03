@@ -97,6 +97,33 @@ namespace SimulationCourse.Tests
         }
 
         [UnityTest]
+        public IEnumerator Cannon_CountsAndColorsAHitOnce()
+        {
+            yield return LoadScene(ScenePath);
+            Component cannon = Comp(Find("Cannon"), "CannonController");
+            Transform muzzle = Get<Transform>(cannon, "_muzzle");
+            yield return Seconds(2.2f);
+            var target = Object.FindObjectsByType<Rigidbody>(FindObjectsSortMode.None)
+                .First(body => body.name.StartsWith("Target m="));
+            for (int shot = 0; shot < 2; shot++)
+            {
+                target.position = muzzle.position + muzzle.forward * 3f;
+                target.linearVelocity = Vector3.zero;
+                Hold(Key.Space);
+                yield return Seconds(0.25f);
+                foreach (Component projectile in All("QuadraticDrag")) Object.Destroy(projectile.gameObject);
+                ReleaseAll();
+                yield return null;
+            }
+
+            Assert.AreEqual(2, Get<int>(cannon, "_shots"));
+            Assert.AreEqual(1, Get<int>(cannon, "_hits"));
+            var properties = new MaterialPropertyBlock();
+            target.GetComponentInChildren<Renderer>().GetPropertyBlock(properties);
+            Assert.AreEqual(Color.green, properties.GetColor("_BaseColor"));
+        }
+
+        [UnityTest]
         public IEnumerator Targets_SpawnWithRandomParams()
         {
             yield return LoadScene(ScenePath);

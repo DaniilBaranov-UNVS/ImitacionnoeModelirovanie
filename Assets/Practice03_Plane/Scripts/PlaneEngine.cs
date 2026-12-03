@@ -10,7 +10,15 @@ namespace SimulationCourse
         [SerializeField, Min(1f)] private float _zeroThrustSpeed = 80f;   // м/с, при такой скорости тяга исчезает
         [SerializeField, Min(0f)] private float _response = 2f;           // 1/с
 
+        [SerializeField] private AudioSource _sound;
         private float _smoothedThrottle;
+
+        private void Update()
+        {
+            if (_sound == null) return;
+            _sound.pitch = Mathf.Lerp(0.7f, 1.5f, _smoothedThrottle);
+            _sound.volume = Mathf.Lerp(0.08f, 0.3f, _smoothedThrottle);
+        }
 
         /// <summary>Заданный газ 0..1.</summary>
         public float Throttle { get; set; }

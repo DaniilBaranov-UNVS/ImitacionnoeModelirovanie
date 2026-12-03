@@ -2360,6 +2360,7 @@ MonoBehaviour:
   - {fileID: 1374715560}
   - {fileID: 625018213}
   - {fileID: 1454344723}
+  _stabilizer: {fileID: 1769616395}
 --- !u!4 &1322731540
 Transform:
   m_ObjectHideFlags: 0

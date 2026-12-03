@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace SimulationCourse
 {
@@ -11,7 +12,17 @@ namespace SimulationCourse
         [SerializeField] private AeroSurface[] _wings;
         [SerializeField] private GateCourse _course;
 
+        [SerializeField] private Camera _chaseCamera;
+        [SerializeField] private Camera _cockpitCamera;
         private Rigidbody _body;
+
+        private void Update()
+        {
+            if (_cockpitCamera == null || _chaseCamera == null ||
+                Keyboard.current?.cKey.wasPressedThisFrame != true) return;
+            _cockpitCamera.enabled = !_cockpitCamera.enabled;
+            _chaseCamera.enabled = !_cockpitCamera.enabled;
+        }
         private Vector3 _previousVelocity;
         private float _gForce = 1f;
 
@@ -29,7 +40,7 @@ namespace SimulationCourse
         private void OnGUI()
         {
             Vector3 v = _body.linearVelocity;
-            float aoa = AeroMath.AngleOfAttack(transform.InverseTransformDirection(v)) * Mathf.Rad2Deg;
+            float aoa = AeroMath.AngleOfAttack(transform.InverseTransformDirection(v - _controller.Wind)) * Mathf.Rad2Deg;
             float pitch = Mathf.Asin(Mathf.Clamp(transform.forward.y, -1f, 1f)) * Mathf.Rad2Deg;
             float roll = Mathf.Atan2(-transform.right.y, transform.up.y) * Mathf.Rad2Deg;
             bool stalled = false;
@@ -41,7 +52,8 @@ namespace SimulationCourse
                 $"Угол атаки: {aoa:0.0} °   Вертикальная: {v.y:0.0} м/с\n" +
                 $"Газ: {_controller.ThrottleLevel * 100f:0} %   Тяга: {_engine.Thrust / 1000f:0.00} кН\n" +
                 $"Крен {roll:0} °   Тангаж {pitch:0} °   Курс {transform.eulerAngles.y:0} °\n" +
-                $"Перегрузка: {_gForce:0.0} g" + (stalled ? "   <b><color=red>СВАЛИВАНИЕ</color></b>" : "") + course);
+                $"Перегрузка: {_gForce:0.0} g" + (stalled ? "   <b><color=red>СВАЛИВАНИЕ</color></b>" : "") + course +
+                (_controller.Airbrake ? "\nВоздушный тормоз: вкл" : ""));
         }
     }
 }

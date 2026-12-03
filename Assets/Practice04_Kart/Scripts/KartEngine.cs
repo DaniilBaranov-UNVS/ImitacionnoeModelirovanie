@@ -33,7 +33,22 @@ namespace SimulationCourse
         [Tooltip("Нагрузка от машины, Н·м на 1 м/с.")]
         [SerializeField] private float _loadTorqueCoeff = 1f;
 
-        private float _invInertiaFactor;
+        public float FlywheelInertia { get => _flywheelInertia; set => _flywheelInertia = value; }
+
+        public void SetMaxRpm(float value)
+        {
+            float limiterGap = _maxRpm - _revLimiterRpm;
+            _maxRpm = value;
+            _revLimiterRpm = Mathf.Max(_idleRpm, value - limiterGap);
+            CurrentRpm = Mathf.Min(CurrentRpm, value);
+        }
+
+        public void ApplyConfig(KartConfig config)
+        {
+            _torqueCurve = config.TorqueCurve;
+            FlywheelInertia = config.FlywheelInertia;
+            SetMaxRpm(config.MaxRpm);
+        }
 
         public float CurrentRpm { get; private set; }
         public float CurrentTorque { get; private set; }
@@ -44,7 +59,7 @@ namespace SimulationCourse
         private void Awake()
         {
             CurrentRpm = _idleRpm;
-            _invInertiaFactor = 60f / (2f * Mathf.PI * Mathf.Max(_flywheelInertia, 0.0001f));
+
         }
 
         /// <summary>Один шаг двигателя. Вызывать ровно один раз за FixedUpdate. Возвращает момент на коленвале, Н·м.</summary>
@@ -59,7 +74,7 @@ namespace SimulationCourse
             float loadTorque = _loadTorqueCoeff * Mathf.Abs(forwardSpeed);
             float netTorque = driveTorque - frictionTorque - loadTorque;
 
-            CurrentRpm += netTorque * _invInertiaFactor * deltaTime;
+            CurrentRpm += netTorque * (60f / (2f * Mathf.PI * Mathf.Max(_flywheelInertia, 0.0001f))) * deltaTime;
 
             // Сцепления нет: двигатель не может крутиться медленнее колёс.
             float wheelRpm = Mathf.Abs(forwardSpeed) / Mathf.Max(wheelRadius, 0.0001f) * 60f / (2f * Mathf.PI);

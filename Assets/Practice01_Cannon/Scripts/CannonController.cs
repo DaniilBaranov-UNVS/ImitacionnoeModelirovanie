@@ -22,6 +22,13 @@ namespace SimulationCourse
         [SerializeField, Min(0f)] private float _moveSpeed = 5f;
         [SerializeField, Min(0f)] private float _turnSpeed = 60f;
 
+        [SerializeField] private TargetSpawner _targets;
+        private int _shots;
+        private int _hits;
+
+        private void OnGUI() =>
+            GUI.Label(new Rect(16, 16, 300, 30), $"Выстрелы: {_shots}   Попадания: {_hits}");
+
         private void Start()
         {
             RollNextProjectile();
@@ -60,10 +67,19 @@ namespace SimulationCourse
             _radius = Random.Range(_radiusRange.x, _radiusRange.y);
         }
 
+        private bool HitTarget(GameObject target)
+        {
+            if (!_targets.TryMarkHit(target)) return false;
+            _hits++;
+            return true;
+        }
+
         private void Fire(Vector3 initialVelocity)
         {
             GameObject core = Instantiate(_projectilePrefab, _muzzle.position, Quaternion.identity);
             var drag = core.GetComponent<QuadraticDrag>();
+            _shots++;
+            if (_targets != null) drag.TryHit = HitTarget;
             // Те же _mass и _radius, что у превью, — параметры воздуха общие и берутся у рендерера
             drag.SetPhysicalParams(_mass, _radius, _trajectory.DragCoefficient, _trajectory.AirDensity,
                 _trajectory.Wind, initialVelocity);

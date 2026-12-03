@@ -160,6 +160,7 @@ MonoBehaviour:
   _radius: 0
   _moveSpeed: 5
   _turnSpeed: 60
+  _targets: {fileID: 1503161210}
 --- !u!114 &196409177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176,7 +177,7 @@ MonoBehaviour:
   _widthLine: 0.05
   _dragCoefficient: 0.47
   _airDensity: 1.225
-  _wind: {x: 0, y: 0, z: 0}
+  _wind: {x: 5, y: 0, z: 0}
 --- !u!120 &196409178
 LineRenderer:
   serializedVersion: 2

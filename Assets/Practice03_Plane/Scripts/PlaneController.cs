@@ -31,6 +31,15 @@ namespace SimulationCourse
 
         private float _throttleLevel;
 
+        [SerializeField] private Vector3 _wind;
+        public Vector3 Wind => _wind;
+        public bool Airbrake { get; private set; }
+
+        private void Update()
+        {
+            if (Keyboard.current?.bKey.wasPressedThisFrame == true) Airbrake = !Airbrake;
+        }
+
         public float ThrottleLevel => _throttleLevel;
 
         private void Awake()
@@ -67,6 +76,7 @@ namespace SimulationCourse
             _leftWing.Deflection = roll;                      // левое крыло вверх → крен вправо
             _rightWing.Deflection = -roll;
             _rudder.Deflection = yaw;
+            _leftWing.ExtraDrag = _rightWing.ExtraDrag = Airbrake ? 0.12f : 0f;
 
             _throttleLevel = Mathf.Clamp01(_throttleLevel + _throttle.action.ReadValue<float>() * _throttleRate * Time.fixedDeltaTime);
             _engine.Throttle = _throttleLevel;
